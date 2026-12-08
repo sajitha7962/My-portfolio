@@ -1,0 +1,64 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 2540 >>
+stream
+BT /F2 20 Tf 50 750 Td (SAJITHA M) Tj ET
+BT /F1 11 Tf 50 732 Td (Aspiring AI/ML Engineer | Full Stack Developer | Problem Solver) Tj ET
+BT /F1 9 Tf 50 716 Td (GitHub: github.com/sajitha7962  |  LinkedIn: linkedin.com/in/sajitha1812  |  LeetCode: leetcode.com/u/SajithaEngineer) Tj ET
+BT /F2 12 Tf 50 686 Td (EDUCATION) Tj ET
+BT /F2 10 Tf 50 670 Td (B.E. Computer Science and Engineering \(Artificial Intelligence and Machine Learning\) - 2nd Year) Tj ET
+BT /F1 10 Tf 50 656 Td (Sri Eshwar College of Engineering, Coimbatore) Tj ET
+BT /F2 12 Tf 50 628 Td (TECHNICAL SKILLS) Tj ET
+BT /F1 10 Tf 50 612 Td (Programming Languages: Java, Python, C, C++, JavaScript) Tj ET
+BT /F1 10 Tf 50 597 Td (Frontend: HTML, CSS, React.js   |   Backend: Node.js, Express.js, Spring Boot) Tj ET
+BT /F1 10 Tf 50 582 Td (Database: MySQL, DBMS   |   Tools: Git, GitHub, VS Code, Vercel, Render) Tj ET
+BT /F1 10 Tf 50 567 Td (Core Concepts: Data Structures and Algorithms, OOP, Artificial Intelligence, Linear Algebra, Discrete Mathematics) Tj ET
+BT /F2 12 Tf 50 538 Td (PROJECTS) Tj ET
+BT /F2 10 Tf 50 522 Td (1. TerraSow - Smart Seeding System) Tj ET
+BT /F1 9.5 Tf 50 508 Td (   Autonomous precision seeding system designed to support multiple crops using a smart rover-based mechanism.) Tj ET
+BT /F2 10 Tf 50 490 Td (2. EnergyGuard - NILM-Based Energy Leak Detector) Tj ET
+BT /F1 9.5 Tf 50 476 Td (   Energy monitoring solution analyzing electrical consumption patterns to identify abnormal usage via ML.) Tj ET
+BT /F2 10 Tf 50 458 Td (3. Real-Time Stock Price Movement Prediction) Tj ET
+BT /F1 9.5 Tf 50 444 Td (   Stock market analysis application built with Python, Flask, XGBoost, yfinance, and data visualization.) Tj ET
+BT /F2 10 Tf 50 426 Td (4. Campus Lost & Found AI) Tj ET
+BT /F1 9.5 Tf 50 412 Td (   Campus lost-and-found app with text and image-based matching using computer vision and similarity scoring.) Tj ET
+BT /F2 10 Tf 50 394 Td (5. EventEase) Tj ET
+BT /F1 9.5 Tf 50 380 Td (   College event registration REST API developed using Spring Boot, Java, and MySQL.) Tj ET
+BT /F2 10 Tf 50 362 Td (6. CourtPulse) Tj ET
+BT /F1 9.5 Tf 50 348 Td (   Sports court booking application developed using Java, JDBC, and MySQL.) Tj ET
+BT /F2 12 Tf 50 318 Td (ACHIEVEMENTS) Tj ET
+BT /F1 10 Tf 50 302 Td (- Code Insomnia Reloaded: 1st Prize) Tj ET
+BT /F1 10 Tf 50 287 Td (- PEC Hacks 4.0: 2nd Runner-Up \(INR 50,000 prize\)) Tj ET
+BT /F1 10 Tf 50 272 Td (- SIH Internal Hackathon: Winner) Tj ET
+BT /F1 10 Tf 50 257 Td (- INDUX 5.0: Qualified for Round 3) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000002843 00000 n 
+0000002913 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+2988
+%%EOF

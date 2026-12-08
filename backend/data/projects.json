@@ -1,0 +1,104 @@
+[
+  {
+    "id": "terrasow",
+    "slug": "terrasow-smart-seeding-system",
+    "title": "TerraSow – Smart Seeding System",
+    "category": "AI & Robotics",
+    "description": "An autonomous precision seeding system designed to support multiple crops using a smart rover-based mechanism.",
+    "highlights": [
+      "Autonomous rover-based precision seeding workflow for multi-crop support",
+      "Designed for consistent seed spacing and reduced manual effort",
+      "Modular architecture adaptable to varying field conditions"
+    ],
+    "technologies": ["Python", "Robotics", "Embedded Systems", "Automation"],
+    "githubUrl": "",
+    "demoUrl": "",
+    "featured": true,
+    "order": 1
+  },
+  {
+    "id": "energyguard",
+    "slug": "energyguard-nilm-energy-leak-detector",
+    "title": "EnergyGuard – NILM-Based Energy Leak Detector",
+    "category": "AI / Machine Learning",
+    "description": "An energy monitoring solution that analyzes electrical consumption patterns to identify abnormal energy usage using machine learning.",
+    "highlights": [
+      "Applies Non-Intrusive Load Monitoring (NILM) principles to electrical consumption data",
+      "Detects anomalous energy usage patterns using machine learning models",
+      "Helps surface hidden energy leaks and inefficient load behavior"
+    ],
+    "technologies": ["Python", "Machine Learning", "NILM", "Data Analysis"],
+    "githubUrl": "",
+    "demoUrl": "",
+    "featured": true,
+    "order": 2
+  },
+  {
+    "id": "stock-prediction",
+    "slug": "real-time-stock-price-movement-prediction",
+    "title": "Real-Time Stock Price Movement Prediction",
+    "category": "AI / Machine Learning",
+    "description": "A stock market analysis application using Python, Flask, XGBoost, yfinance and data visualization.",
+    "highlights": [
+      "Fetches live market data via yfinance for near real-time trend analysis",
+      "Predicts directional stock price movement using XGBoost classification/regression",
+      "Serves interactive visual insights through a Flask web interface"
+    ],
+    "technologies": ["Python", "Flask", "XGBoost", "yfinance", "Data Visualization"],
+    "githubUrl": "",
+    "demoUrl": "",
+    "featured": true,
+    "order": 3
+  },
+  {
+    "id": "campus-lost-found-ai",
+    "slug": "campus-lost-and-found-ai",
+    "title": "Campus Lost & Found AI",
+    "category": "AI & Computer Vision",
+    "description": "A campus lost-and-found application with text and image-based matching, using computer vision and similarity scoring.",
+    "highlights": [
+      "Combines text and image-based matching to reunite lost items with owners",
+      "Uses computer vision feature extraction and similarity scoring",
+      "Streamlines campus reporting and item discovery"
+    ],
+    "technologies": ["Python", "Computer Vision", "Similarity Scoring", "AI/ML"],
+    "githubUrl": "",
+    "demoUrl": "",
+    "featured": true,
+    "order": 4
+  },
+  {
+    "id": "eventease",
+    "slug": "eventease-college-event-registration-api",
+    "title": "EventEase",
+    "category": "Backend Engineering",
+    "description": "A college event registration REST API developed using Spring Boot, Java and MySQL.",
+    "highlights": [
+      "RESTful API architecture for managing college events and participant registrations",
+      "Relational schema design and persistence powered by MySQL",
+      "Clean layered backend structure built with Java and Spring Boot"
+    ],
+    "technologies": ["Java", "Spring Boot", "MySQL", "REST API"],
+    "githubUrl": "",
+    "demoUrl": "",
+    "featured": true,
+    "order": 5
+  },
+  {
+    "id": "courtpulse",
+    "slug": "courtpulse-sports-court-booking",
+    "title": "CourtPulse",
+    "category": "Software Engineering",
+    "description": "A sports court booking application developed using Java, JDBC and MySQL.",
+    "highlights": [
+      "Manages sports court availability, slot scheduling, and booking records",
+      "Direct database connectivity and query execution using Java JDBC",
+      "Structured MySQL database schema for reliable reservation tracking"
+    ],
+    "technologies": ["Java", "JDBC", "MySQL"],
+    "githubUrl": "",
+    "demoUrl": "",
+    "featured": true,
+    "order": 6
+  }
+]

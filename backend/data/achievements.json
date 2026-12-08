@@ -1,0 +1,34 @@
+[
+  {
+    "id": "code-insomnia-reloaded",
+    "event": "Code Insomnia Reloaded",
+    "award": "1st Prize",
+    "description": "Secured 1st Prize for building and presenting a competitive technical solution under hackathon time constraints.",
+    "highlight": "1st Place",
+    "date": null
+  },
+  {
+    "id": "pec-hacks-4",
+    "event": "PEC Hacks 4.0",
+    "award": "2nd Runner-Up",
+    "description": "Awarded 2nd Runner-Up with a ₹50,000 cash prize for engineering an impactful, functional prototype.",
+    "highlight": "₹50,000 Prize",
+    "date": null
+  },
+  {
+    "id": "sih-internal-hackathon",
+    "event": "SIH Internal Hackathon",
+    "award": "Winner",
+    "description": "Won the Smart India Hackathon (SIH) Internal Hackathon round, qualifying to represent the institution.",
+    "highlight": "Winner",
+    "date": null
+  },
+  {
+    "id": "indux-5",
+    "event": "INDUX 5.0",
+    "award": "Qualified for Round 3",
+    "description": "Advanced through initial evaluation stages and qualified for Round 3 in the INDUX 5.0 competition.",
+    "highlight": "Round 3 Qualifier",
+    "date": null
+  }
+]
