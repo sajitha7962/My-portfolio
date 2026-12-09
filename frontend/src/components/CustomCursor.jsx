@@ -1,83 +1,37 @@
 import { useEffect, useState } from 'react';
-import { motion, useMotionValue, useSpring } from 'framer-motion';
 
-/**
- * Desktop-only custom cursor that reacts to interactive buttons and project previews.
- * Disabled automatically on touch devices and when prefers-reduced-motion is active.
- */
 export default function CustomCursor() {
+  const [pos, setPos] = useState({ x: -100, y: -100 });
   const [enabled, setEnabled] = useState(false);
-  const [visible, setVisible] = useState(false);
-  const [cursorVariant, setCursorVariant] = useState('default'); // 'default' | 'button' | 'project'
-
-  const mouseX = useMotionValue(-100);
-  const mouseY = useMotionValue(-100);
-
-  const springConfig = { damping: 28, stiffness: 360, mass: 0.5 };
-  const x = useSpring(mouseX, springConfig);
-  const y = useSpring(mouseY, springConfig);
 
   useEffect(() => {
     const isTouch = window.matchMedia('(pointer: coarse)').matches;
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (isTouch || prefersReduced) {
-      setEnabled(false);
-      return undefined;
-    }
+    if (isTouch || prefersReduced) return undefined;
 
     setEnabled(true);
-
-    function handleMove(event) {
-      mouseX.set(event.clientX);
-      mouseY.set(event.clientY);
-      setVisible(true);
-
-      const target = event.target;
-      if (!(target instanceof Element)) return;
-
-      if (target.closest('[data-cursor="project"]')) {
-        setCursorVariant('project');
-      } else if (target.closest('a, button, [role="tab"], [data-cursor="button"]')) {
-        setCursorVariant('button');
-      } else {
-        setCursorVariant('default');
-      }
-    }
-
-    function handleLeave() {
-      setVisible(false);
-    }
-
-    window.addEventListener('mousemove', handleMove, { passive: true });
-    document.addEventListener('mouseleave', handleLeave);
-
-    return () => {
-      window.removeEventListener('mousemove', handleMove);
-      document.removeEventListener('mouseleave', handleLeave);
+    const onMove = (e) => {
+      setPos({ x: e.clientX, y: e.clientY });
     };
-  }, [mouseX, mouseY]);
+    window.addEventListener('mousemove', onMove, { passive: true });
+    return () => window.removeEventListener('mousemove', onMove);
+  }, []);
 
-  if (!enabled || !visible) return null;
-
-  const size = cursorVariant === 'project' ? 68 : cursorVariant === 'button' ? 42 : 22;
+  if (!enabled) return null;
 
   return (
-    <motion.div
-      className={`custom-cursor custom-cursor--${cursorVariant}`}
+    <div
       aria-hidden="true"
-      style={{
-        x,
-        y,
-        width: size,
-        height: size,
-      }}
-      animate={{
-        width: size,
-        height: size,
-      }}
-      transition={{ duration: 0.18, ease: 'easeOut' }}
+      className="pointer-events-none fixed inset-0 z-40 hidden lg:block"
     >
-      {cursorVariant === 'project' && <span className="custom-cursor-label">VIEW</span>}
-    </motion.div>
+      <div
+        className="absolute w-72 h-72 -translate-x-1/2 -translate-y-1/2 rounded-full opacity-25 blur-3xl transition-transform duration-150 ease-out"
+        style={{
+          left: `${pos.x}px`,
+          top: `${pos.y}px`,
+          background: 'radial-gradient(circle, rgba(219,39,119,0.35) 0%, rgba(128,0,128,0.18) 45%, transparent 70%)',
+        }}
+      />
+    </div>
   );
 }

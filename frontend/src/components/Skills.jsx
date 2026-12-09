@@ -1,11 +1,10 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   BrainCircuit,
   Code2,
   Database,
-  Layers,
-  Layout,
+  Globe,
   Server,
   Wrench,
 } from 'lucide-react';
@@ -13,175 +12,165 @@ import {
 const SKILL_CATEGORIES = [
   {
     id: 'programming',
-    title: 'Programming',
+    label: 'Programming',
     icon: Code2,
-    skills: ['Java', 'Python', 'C', 'C++', 'JavaScript'],
+    items: ['Java', 'Python', 'C', 'C++'],
   },
   {
     id: 'frontend',
-    title: 'Frontend',
-    icon: Layout,
-    skills: ['HTML', 'CSS', 'React'],
+    label: 'Frontend',
+    icon: Globe,
+    items: ['HTML', 'CSS', 'JavaScript', 'React.js'],
   },
   {
     id: 'backend',
-    title: 'Backend',
+    label: 'Backend',
     icon: Server,
-    skills: ['Node.js', 'Express.js', 'Spring Boot'],
+    items: ['Node.js', 'Express.js', 'Spring Boot', 'REST API Development', 'JDBC'],
   },
   {
     id: 'database',
-    title: 'Database',
+    label: 'Database',
     icon: Database,
-    skills: ['MySQL', 'DBMS'],
+    items: ['MySQL', 'MongoDB'],
   },
   {
-    id: 'core',
-    title: 'Core Concepts',
+    id: 'ai-cs',
+    label: 'AI & Computer Science',
     icon: BrainCircuit,
-    skills: [
-      'DSA',
-      'OOP',
-      'AI',
-      'Linear Algebra',
-      'Discrete Mathematics',
-      'Calculus',
+    items: [
+      'Artificial Intelligence',
+      'AI Algorithms',
+      'Data Structures and Algorithms',
+      'Object-Oriented Programming',
+      'DBMS',
     ],
   },
   {
     id: 'tools',
-    title: 'Tools',
+    label: 'Tools',
     icon: Wrench,
-    skills: ['Git', 'GitHub', 'VS Code', 'Vercel', 'Render'],
+    items: [
+      'Git',
+      'GitHub',
+      'VS Code',
+      'Render',
+      'Vercel',
+      'Docker',
+      'Netlify',
+      'AWS',
+      'Microsoft Excel',
+    ],
   },
 ];
 
 export default function Skills() {
-  const [activeCat, setActiveCat] = useState('all');
-  const [hoveredSkill, setHoveredSkill] = useState(null);
+  const [selectedCategory, setSelectedCategory] = useState('all');
 
-  const visibleSkills = useMemo(() => {
-    if (activeCat === 'all') {
-      return SKILL_CATEGORIES.flatMap((cat) =>
-        cat.skills.map((skill) => ({ skill, category: cat.title, Icon: cat.icon }))
-      );
-    }
-    const found = SKILL_CATEGORIES.find((c) => c.id === activeCat);
-    if (!found) return [];
-    return found.skills.map((skill) => ({
-      skill,
-      category: found.title,
-      Icon: found.icon,
-    }));
-  }, [activeCat]);
-
-  const orbitItems = useMemo(() => visibleSkills.slice(0, 8), [visibleSkills]);
+  const visibleCategories =
+    selectedCategory === 'all'
+      ? SKILL_CATEGORIES
+      : SKILL_CATEGORIES.filter((cat) => cat.id === selectedCategory);
 
   return (
-    <section id="skills" className="section">
-      <div className="container">
-        <div className="section-header">
-          <span className="section-eyebrow">Skills</span>
-          <h2 className="section-title">Interactive tech stack &amp; CS core</h2>
-          <p className="section-subtitle">
-            Select a domain to filter technologies and core computer science concepts.
-          </p>
-        </div>
-
-        <div className="skills-tabs" role="tablist" aria-label="Skill categories">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeCat === 'all'}
-            className={`skill-tab-btn ${activeCat === 'all' ? 'active' : ''}`}
-            onClick={() => setActiveCat('all')}
-          >
-            {activeCat === 'all' && (
-              <motion.span layoutId="skill-tab-bg" className="skill-tab-pill" />
-            )}
-            <span className="skill-tab-label">
-              <Layers size={15} />
-              All
+    <section id="skills" className="relative py-24 md:py-28">
+      <div className="section-container">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ duration: 0.55 }}
+          className="flex flex-col md:flex-row md:items-end justify-between gap-6"
+        >
+          <div>
+            <span className="font-mono text-xs uppercase tracking-[0.22em] text-[#DB2777] font-semibold">
+              02 / Technical Stack
             </span>
-          </button>
+            <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold text-white">
+              Technical <span className="text-gradient-plum">Skills</span>
+            </h2>
+          </div>
 
-          {SKILL_CATEGORIES.map((cat) => {
-            const Icon = cat.icon;
-            const isActive = activeCat === cat.id;
-            return (
+          {/* Category Filter Pills */}
+          <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter skills by category">
+            <button
+              type="button"
+              onClick={() => setSelectedCategory('all')}
+              className={`px-3.5 py-2 rounded-xl text-xs font-mono font-medium transition-all cursor-pointer ${
+                selectedCategory === 'all'
+                  ? 'bg-gradient-btn text-white shadow-[0_6px_18px_rgba(219,39,119,0.35)]'
+                  : 'bg-[#25102F] border border-[#493451] text-[#C4B5FD] hover:border-[#DB2777] hover:text-white'
+              }`}
+            >
+              All Categories
+            </button>
+            {SKILL_CATEGORIES.map((cat) => (
               <button
                 key={cat.id}
                 type="button"
-                role="tab"
-                aria-selected={isActive}
-                className={`skill-tab-btn ${isActive ? 'active' : ''}`}
-                onClick={() => setActiveCat(cat.id)}
+                onClick={() => setSelectedCategory(cat.id)}
+                className={`px-3.5 py-2 rounded-xl text-xs font-mono font-medium transition-all cursor-pointer ${
+                  selectedCategory === cat.id
+                    ? 'bg-gradient-btn text-white shadow-[0_6px_18px_rgba(219,39,119,0.35)]'
+                    : 'bg-[#25102F] border border-[#493451] text-[#C4B5FD] hover:border-[#DB2777] hover:text-white'
+                }`}
               >
-                {isActive && (
-                  <motion.span layoutId="skill-tab-bg" className="skill-tab-pill" />
-                )}
-                <span className="skill-tab-label">
-                  <Icon size={15} />
-                  {cat.title}
-                </span>
+                {cat.label}
               </button>
-            );
-          })}
-        </div>
-
-        <div className="skills-interactive-layout">
-          <div className="skills-orbit-panel" aria-hidden="true">
-            <div className="orbit-ring orbit-ring--1" />
-            <div className="orbit-ring orbit-ring--2" />
-            <div className="orbit-center">
-              <span>{hoveredSkill || (activeCat === 'all' ? 'STACK' : activeCat.toUpperCase())}</span>
-            </div>
-            {orbitItems.map((item, idx) => {
-              const angle = (idx / Math.max(1, orbitItems.length)) * 360;
-              return (
-                <div
-                  key={item.skill}
-                  className="orbit-node-wrapper"
-                  style={{ transform: `rotate(${angle}deg)` }}
-                >
-                  <div
-                    className={`orbit-node ${hoveredSkill === item.skill ? 'is-highlighted' : ''}`}
-                    style={{ transform: `rotate(-${angle}deg)` }}
-                  >
-                    {item.skill}
-                  </div>
-                </div>
-              );
-            })}
+            ))}
           </div>
+        </motion.div>
 
-          <motion.div layout className="skills-chip-grid">
-            <AnimatePresence mode="popLayout">
-              {visibleSkills.map(({ skill, category, Icon }) => (
+        {/* Animated Skills Grid */}
+        <motion.div
+          layout
+          className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+        >
+          <AnimatePresence mode="popLayout">
+            {visibleCategories.map((category) => {
+              const Icon = category.icon;
+              return (
                 <motion.div
-                  key={`${category}-${skill}`}
                   layout
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.9 }}
-                  transition={{ duration: 0.22 }}
-                  whileHover={{ y: -4, scale: 1.02 }}
-                  className="interactive-skill-tile"
-                  onMouseEnter={() => setHoveredSkill(skill)}
-                  onMouseLeave={() => setHoveredSkill(null)}
+                  key={category.id}
+                  initial={{ opacity: 0, scale: 0.95, y: 16 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.95 }}
+                  transition={{ duration: 0.3 }}
+                  whileHover={{ y: -5 }}
+                  className="group glass-card rounded-2xl p-6 hover:border-[#DB2777]/70 transition-all"
                 >
-                  <div className="skill-tile-icon" aria-hidden="true">
-                    <Icon size={18} />
+                  <div className="flex items-center gap-3.5 mb-5">
+                    <motion.div
+                      whileHover={{ rotate: 8, scale: 1.08 }}
+                      className="w-11 h-11 rounded-xl bg-[#30143A] border border-[#493451] group-hover:border-[#DB2777] flex items-center justify-center text-[#DB2777] transition-colors"
+                    >
+                      <Icon className="w-5 h-5" />
+                    </motion.div>
+                    <div>
+                      <h3 className="text-lg font-bold text-white">{category.label}</h3>
+                      <p className="text-xs font-mono text-[#C4B5FD]">
+                        {category.items.length} technologies
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <div className="skill-tile-name">{skill}</div>
-                    <div className="skill-tile-cat">{category}</div>
+
+                  <div className="flex flex-wrap gap-2">
+                    {category.items.map((skill) => (
+                      <motion.span
+                        key={skill}
+                        whileHover={{ scale: 1.05, y: -2 }}
+                        className="px-3 py-1.5 rounded-lg bg-[#190D24] border border-[#493451] hover:border-[#DB2777] text-xs sm:text-sm font-medium text-[#C4B5FD] hover:text-white transition-colors"
+                      >
+                        {skill}
+                      </motion.span>
+                    ))}
                   </div>
                 </motion.div>
-              ))}
-            </AnimatePresence>
-          </motion.div>
-        </div>
+              );
+            })}
+          </AnimatePresence>
+        </motion.div>
       </div>
     </section>
   );

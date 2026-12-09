@@ -6,41 +6,34 @@ export default function Preloader() {
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const delay = prefersReduced ? 150 : 950;
-    const timer = setTimeout(() => setVisible(false), delay);
-    return () => clearTimeout(timer);
+    const timeout = setTimeout(() => setVisible(false), prefersReduced ? 100 : 650);
+    return () => clearTimeout(timeout);
   }, []);
 
   return (
     <AnimatePresence>
       {visible && (
         <motion.div
-          className="preloader"
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, y: -16 }}
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          exit={{ opacity: 0, transition: { duration: 0.35, ease: 'easeOut' } }}
+          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#0A0612]"
           aria-hidden="true"
         >
-          <div className="preloader-inner">
-            <motion.div
-              className="preloader-logo"
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.4 }}
-            >
-              <span className="brand-dot" />
-              <span>SAJITHA.DEV</span>
-            </motion.div>
-
-            <div className="preloader-bar-track">
-              <motion.div
-                className="preloader-bar-fill"
-                initial={{ scaleX: 0 }}
-                animate={{ scaleX: 1 }}
-                transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-              />
+          <motion.div
+            initial={{ scale: 0.88, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ duration: 0.35 }}
+            className="flex flex-col items-center gap-4"
+          >
+            <div className="w-14 h-14 rounded-2xl bg-gradient-plum-rose p-[2px] shadow-[0_0_32px_rgba(219,39,119,0.4)]">
+              <div className="w-full h-full rounded-[14px] bg-[#0A0612] flex items-center justify-center font-mono font-bold text-lg text-white">
+                S.
+              </div>
             </div>
-          </div>
+            <div className="flex items-center gap-2 font-mono text-xs tracking-[0.25em] text-[#C4B5FD]">
+              <span>SAJITHA.M</span>
+            </div>
+          </motion.div>
         </motion.div>
       )}
     </AnimatePresence>

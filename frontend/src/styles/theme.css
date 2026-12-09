@@ -5,39 +5,32 @@
   --font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Strict Color Palette */
-  --bg-primary: #0B132B;
-  --bg-secondary: #1C2541;
-  --bg-card: #3A506B;
-  --accent: #5BC0BE;
+  /* Fixed Visual Identity: Dark Plum -> Purple -> Rose */
+  --bg-primary: #0A0612;
+  --bg-secondary: #190D24;
+  --bg-card: #25102F;
+  --bg-elevated: #30143A;
+
+  --plum: #190D24;
+  --purple: #800080;
+  --rose: #DB2777;
+
   --text-primary: #FFFFFF;
-  --text-secondary: #D0D8E5;
+  --text-secondary: #C4B5FD;
+  --border-color: #493451;
 
-  /* Derived surface & border tokens strictly from the palette */
-  --bg-nav: rgba(11, 19, 43, 0.88);
-  --bg-card-surface: rgba(58, 80, 107, 0.42);
-  --bg-card-surface-hover: rgba(58, 80, 107, 0.62);
-  --bg-input: #0B132B;
+  --gradient-primary: linear-gradient(135deg, #190D24 0%, #800080 50%, #DB2777 100%);
+  --gradient-accent: linear-gradient(135deg, #800080 0%, #DB2777 100%);
+  --gradient-text: linear-gradient(135deg, #FFFFFF 0%, #C4B5FD 45%, #DB2777 100%);
 
-  --border-subtle: rgba(208, 216, 229, 0.14);
-  --border-card: rgba(58, 80, 107, 0.85);
-  --border-accent: #5BC0BE;
+  --bg-nav-glass: rgba(10, 6, 18, 0.82);
+  --bg-glass: rgba(37, 16, 47, 0.62);
+  --bg-glass-elevated: rgba(48, 20, 58, 0.72);
 
-  --accent-soft: rgba(91, 192, 190, 0.12);
-  --accent-glow: rgba(91, 192, 190, 0.22);
+  --glow-rose: 0 0 28px rgba(219, 39, 119, 0.28);
+  --glow-purple: 0 0 36px rgba(128, 0, 128, 0.32);
+  --shadow-card: 0 18px 42px rgba(10, 6, 18, 0.65);
 
-  --shadow-sm: 0 4px 14px rgba(11, 19, 43, 0.45);
-  --shadow-md: 0 14px 30px rgba(11, 19, 43, 0.6);
-  --shadow-accent: 0 10px 26px rgba(91, 192, 190, 0.16);
-
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 12px;
-
-  --transition-fast: 180ms cubic-bezier(0.22, 1, 0.36, 1);
-  --transition-base: 260ms cubic-bezier(0.22, 1, 0.36, 1);
-  --transition-slow: 480ms cubic-bezier(0.22, 1, 0.36, 1);
-
-  --container-max: 1180px;
-  --nav-height: 72px;
+  --container-max: 1200px;
+  --nav-height: 76px;
 }

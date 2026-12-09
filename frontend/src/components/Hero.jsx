@@ -1,343 +1,242 @@
-import { useEffect, useRef, useState } from 'react';
-import {
-  AnimatePresence,
-  motion,
-  useMotionValue,
-  useSpring,
-  useTransform,
-} from 'framer-motion';
-import {
-  ArrowRight,
-  Code2,
-  Download,
-  Github,
-  Linkedin,
-  Mail,
-} from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowDownRight, Code2, Download, Github, Linkedin, Mail, Sparkles } from 'lucide-react';
+import SmartImage from './SmartImage.jsx';
 
-const ROLES = [
-  'AI/ML Enthusiast',
-  'Full Stack Developer',
-  'Software Engineer',
-];
-
-const FLOATING_TECH = [
-  { label: 'React.js', className: 'float-chip--1' },
-  { label: 'Python · AI/ML', className: 'float-chip--2' },
-  { label: 'Spring Boot', className: 'float-chip--3' },
-  { label: 'Node.js', className: 'float-chip--4' },
-];
-
-/**
- * Lightweight interactive particle constellation on HTML5 Canvas.
- */
-function HeroParticles() {
-  const canvasRef = useRef(null);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return undefined;
-
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return undefined;
-
-    let animId = 0;
-    let width = (canvas.width = canvas.offsetWidth);
-    let height = (canvas.height = canvas.offsetHeight);
-    const mouse = { x: -9999, y: -9999 };
-
-    const count = window.innerWidth < 768 ? 22 : 42;
-    const particles = Array.from({ length: count }, () => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.45,
-      vy: (Math.random() - 0.5) * 0.45,
-      r: Math.random() * 1.8 + 1,
-    }));
-
-    function resize() {
-      if (!canvas) return;
-      width = canvas.width = canvas.offsetWidth;
-      height = canvas.height = canvas.offsetHeight;
-    }
-
-    function onMouseMove(e) {
-      const rect = canvas.getBoundingClientRect();
-      mouse.x = e.clientX - rect.left;
-      mouse.y = e.clientY - rect.top;
-    }
-
-    function draw() {
-      ctx.clearRect(0, 0, width, height);
-
-      for (let i = 0; i < particles.length; i += 1) {
-        const p = particles[i];
-        if (!prefersReduced) {
-          p.x += p.vx;
-          p.y += p.vy;
-          if (p.x < 0 || p.x > width) p.vx *= -1;
-          if (p.y < 0 || p.y > height) p.vy *= -1;
-        }
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(91, 192, 190, 0.55)';
-        ctx.fill();
-
-        for (let j = i + 1; j < particles.length; j += 1) {
-          const q = particles[j];
-          const dx = p.x - q.x;
-          const dy = p.y - q.y;
-          const dist = Math.hypot(dx, dy);
-          if (dist < 130) {
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(q.x, q.y);
-            ctx.strokeStyle = `rgba(58, 80, 107, ${(1 - dist / 130) * 0.65})`;
-            ctx.lineWidth = 1;
-            ctx.stroke();
-          }
-        }
-
-        const mDist = Math.hypot(p.x - mouse.x, p.y - mouse.y);
-        if (mDist < 150) {
-          ctx.beginPath();
-          ctx.moveTo(p.x, p.y);
-          ctx.lineTo(mouse.x, mouse.y);
-          ctx.strokeStyle = `rgba(91, 192, 190, ${(1 - mDist / 150) * 0.45})`;
-          ctx.lineWidth = 1;
-          ctx.stroke();
-        }
-      }
-
-      if (!prefersReduced) {
-        animId = requestAnimationFrame(draw);
-      }
-    }
-
-    draw();
-    window.addEventListener('resize', resize);
-    window.addEventListener('mousemove', onMouseMove, { passive: true });
-
-    return () => {
-      cancelAnimationFrame(animId);
-      window.removeEventListener('resize', resize);
-      window.removeEventListener('mousemove', onMouseMove);
-    };
-  }, []);
-
-  return <canvas ref={canvasRef} className="hero-particles" aria-hidden="true" />;
-}
+const ROLES = ['Software Engineer', 'Full Stack Developer', 'AI Enthusiast'];
 
 export default function Hero() {
-  const [roleIdx, setRoleIdx] = useState(0);
-
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-  const smoothX = useSpring(mouseX, { stiffness: 120, damping: 20 });
-  const smoothY = useSpring(mouseY, { stiffness: 120, damping: 20 });
-  const rotateY = useTransform(smoothX, [-0.5, 0.5], [-14, 14]);
-  const rotateX = useTransform(smoothY, [-0.5, 0.5], [14, -14]);
+  const [roleIndex, setRoleIndex] = useState(0);
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setRoleIdx((prev) => (prev + 1) % ROLES.length);
-    }, 2600);
+      setRoleIndex((prev) => (prev + 1) % ROLES.length);
+    }, 2800);
     return () => clearInterval(interval);
   }, []);
 
-  function handleHeroMouseMove(e) {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const nx = (e.clientX - rect.left) / rect.width - 0.5;
-    const ny = (e.clientY - rect.top) / rect.height - 0.5;
-    mouseX.set(nx);
-    mouseY.set(ny);
-  }
-
-  function handleHeroMouseLeave() {
-    mouseX.set(0);
-    mouseY.set(0);
-  }
-
-  function scrollToSection(id) {
+  const scrollToSection = (id) => {
     const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
-  }
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  };
 
   return (
     <section
       id="home"
-      className="hero-section"
-      onMouseMove={handleHeroMouseMove}
-      onMouseLeave={handleHeroMouseLeave}
+      className="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden"
     >
-      <HeroParticles />
+      {/* Subtle animated plum, purple & rose background */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        <motion.div
+          animate={{
+            scale: [1, 1.12, 1],
+            x: [0, 24, 0],
+            y: [0, -18, 0],
+          }}
+          transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute -top-32 -left-32 w-[520px] h-[520px] rounded-full bg-[#800080]/25 blur-[130px]"
+        />
+        <motion.div
+          animate={{
+            scale: [1, 1.16, 1],
+            x: [0, -28, 0],
+            y: [0, 22, 0],
+          }}
+          transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute -bottom-32 -right-24 w-[540px] h-[540px] rounded-full bg-[#DB2777]/20 blur-[140px]"
+        />
+        <div
+          className="absolute inset-0 opacity-[0.06]"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, #493451 1px, transparent 1px), linear-gradient(to bottom, #493451 1px, transparent 1px)',
+            backgroundSize: '56px 56px',
+          }}
+        />
+      </div>
 
-      <div className="container hero-grid">
+      <div className="section-container relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        {/* LEFT COLUMN */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="lg:col-span-7 flex flex-col items-start"
         >
-          <motion.p
-            className="hero-greeting"
+          <motion.div
             initial={{ opacity: 0, x: -16 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5, delay: 0.15 }}
+            transition={{ delay: 0.1, duration: 0.5 }}
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#25102F]/80 border border-[#493451] text-xs font-mono tracking-[0.18em] text-[#C4B5FD] uppercase mb-5"
           >
-            Hello, I&apos;m
-          </motion.p>
+            <Sparkles className="w-3.5 h-3.5 text-[#DB2777]" />
+            HELLO, I&apos;M SAJITHA M.
+          </motion.div>
 
           <motion.h1
-            className="hero-name"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.25 }}
+            transition={{ delay: 0.18, duration: 0.6 }}
+            className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.08] text-white"
           >
-            Sajitha M
+            Where Intelligence Meets{' '}
+            <span className="text-gradient-plum">Innovation.</span>
           </motion.h1>
 
-          <div className="hero-role" aria-live="polite">
-            <span>Aspiring</span>
-            <div className="hero-role-rotator">
+          {/* Animated Role Switching */}
+          <div className="mt-5 h-10 flex items-center gap-3">
+            <span className="w-6 h-[2px] rounded-full bg-[#DB2777]" />
+            <div className="relative h-8 overflow-hidden flex items-center">
               <AnimatePresence mode="wait">
                 <motion.span
-                  key={ROLES[roleIdx]}
-                  className="hero-role-accent"
-                  initial={{ opacity: 0, y: 12 }}
+                  key={ROLES[roleIndex]}
+                  initial={{ opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -12 }}
-                  transition={{ duration: 0.32 }}
+                  exit={{ opacity: 0, y: -14 }}
+                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                  className="text-lg sm:text-xl font-mono font-semibold text-[#C4B5FD]"
                 >
-                  {ROLES[roleIdx]}
+                  {ROLES[roleIndex]}
                 </motion.span>
               </AnimatePresence>
             </div>
           </div>
 
           <motion.p
-            className="hero-intro"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3, duration: 0.55 }}
+            className="mt-4 text-base sm:text-lg text-[#C4B5FD] max-w-xl leading-relaxed"
           >
-            2nd-year B.E. CSE (AI &amp; ML) student at Sri Eshwar College of Engineering,
-            Coimbatore. I craft interactive web applications, scalable backend APIs, and
-            applied machine learning systems.
+            From algorithms to applications, I enjoy turning technical ideas into practical
+            experiences.
           </motion.p>
 
+          {/* Action Buttons */}
           <motion.div
-            className="hero-cta-group"
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.5 }}
+            transition={{ delay: 0.38, duration: 0.55 }}
+            className="mt-8 flex flex-wrap items-center gap-3.5"
           >
             <motion.button
               type="button"
-              className="btn btn-primary"
-              onClick={() => scrollToSection('projects')}
               whileHover={{ scale: 1.03, y: -2 }}
-              whileTap={{ scale: 0.97 }}
+              whileTap={{ scale: 0.98 }}
+              onClick={() => scrollToSection('projects')}
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-btn text-white font-semibold text-sm shadow-[0_10px_28px_rgba(219,39,119,0.35)] hover:shadow-[0_14px_34px_rgba(219,39,119,0.5)] transition-shadow cursor-pointer"
             >
               Explore My Work
-              <ArrowRight size={17} />
+              <ArrowDownRight className="w-4 h-4" />
             </motion.button>
 
             <motion.a
-              href="/Sajitha_M_Resume.pdf"
-              download="Sajitha_M_Resume.pdf"
-              className="btn btn-secondary"
+              href="/resume/Sajitha_Resume.pdf"
+              download="Sajitha_Resume.pdf"
               whileHover={{ scale: 1.03, y: -2 }}
-              whileTap={{ scale: 0.97 }}
+              whileTap={{ scale: 0.98 }}
+              className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-[#25102F]/85 border border-[#493451] hover:border-[#DB2777] text-white font-semibold text-sm transition-colors"
             >
-              <Download size={17} />
+              <Download className="w-4 h-4 text-[#DB2777]" />
               Download Resume
             </motion.a>
 
             <motion.button
               type="button"
-              className="btn btn-ghost"
-              onClick={() => scrollToSection('contact')}
               whileHover={{ scale: 1.03, y: -2 }}
-              whileTap={{ scale: 0.97 }}
+              whileTap={{ scale: 0.98 }}
+              onClick={() => scrollToSection('contact')}
+              className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-transparent border border-[#493451] hover:border-[#C4B5FD] text-[#C4B5FD] hover:text-white font-semibold text-sm transition-colors cursor-pointer"
             >
-              <Mail size={17} />
+              <Mail className="w-4 h-4" />
               Contact Me
             </motion.button>
           </motion.div>
 
+          {/* Social Links */}
           <motion.div
-            className="hero-socials"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.5, delay: 0.6 }}
+            transition={{ delay: 0.48, duration: 0.5 }}
+            className="mt-8 flex items-center gap-4"
           >
-            <a
-              href="https://github.com/sajitha7962"
-              target="_blank"
-              rel="noreferrer"
-              className="social-link-btn"
-            >
-              <Github size={16} />
-              GitHub
-            </a>
-            <a
-              href="https://linkedin.com/in/sajitha1812/"
-              target="_blank"
-              rel="noreferrer"
-              className="social-link-btn"
-            >
-              <Linkedin size={16} />
-              LinkedIn
-            </a>
-            <a
-              href="https://leetcode.com/u/SajithaEngineer/"
-              target="_blank"
-              rel="noreferrer"
-              className="social-link-btn"
-            >
-              <Code2 size={16} />
-              LeetCode
-            </a>
+            <span className="text-xs font-mono uppercase tracking-widest text-[#C4B5FD]/80">
+              Connect
+            </span>
+            <div className="h-[1px] w-8 bg-[#493451]" />
+            <div className="flex items-center gap-3">
+              <a
+                href="https://github.com/sajitha7962"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub Profile"
+                className="p-2.5 rounded-xl bg-[#25102F] border border-[#493451] text-[#C4B5FD] hover:text-white hover:border-[#DB2777] hover:shadow-[0_0_16px_rgba(219,39,119,0.35)] transition-all"
+              >
+                <Github className="w-4 h-4" />
+              </a>
+              <a
+                href="https://linkedin.com/in/sajitha1812/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn Profile"
+                className="p-2.5 rounded-xl bg-[#25102F] border border-[#493451] text-[#C4B5FD] hover:text-white hover:border-[#DB2777] hover:shadow-[0_0_16px_rgba(219,39,119,0.35)] transition-all"
+              >
+                <Linkedin className="w-4 h-4" />
+              </a>
+              <a
+                href="https://leetcode.com/u/SajithaEngineer/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LeetCode Profile"
+                className="p-2.5 rounded-xl bg-[#25102F] border border-[#493451] text-[#C4B5FD] hover:text-white hover:border-[#DB2777] hover:shadow-[0_0_16px_rgba(219,39,119,0.35)] transition-all"
+              >
+                <Code2 className="w-4 h-4" />
+              </a>
+            </div>
           </motion.div>
         </motion.div>
 
-        <div className="hero-visual">
-          <motion.div
-            className="hero-3d-stage"
-            style={{ rotateX, rotateY, transformPerspective: 900 }}
-            initial={{ opacity: 0, scale: 0.92 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.75, delay: 0.25 }}
-          >
-            <div className="hero-glow-backdrop" aria-hidden="true" />
+        {/* RIGHT COLUMN: REAL PROFILE PHOTOGRAPH */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+          className="lg:col-span-5 flex justify-center relative"
+        >
+          <div className="relative w-72 h-72 sm:w-88 sm:h-88 lg:w-[400px] lg:h-[400px] flex items-center justify-center">
+            {/* Animated outer gradient ring */}
+            <motion.div
+              animate={{ rotate: 360 }}
+              transition={{ duration: 18, repeat: Infinity, ease: 'linear' }}
+              className="absolute inset-0 rounded-full p-[3px] opacity-85"
+              style={{
+                background: 'conic-gradient(from 0deg, #190D24, #800080, #DB2777, #C4B5FD, #190D24)',
+              }}
+            >
+              <div className="w-full h-full rounded-full bg-[#0A0612]" />
+            </motion.div>
 
-            {/* 3D CSS Isometric Rotating Cube + Orbital Rings */}
-            <div className="geo-orbit-ring geo-orbit-ring--outer" aria-hidden="true" />
-            <div className="geo-orbit-ring geo-orbit-ring--inner" aria-hidden="true" />
+            {/* Rose ambient glow */}
+            <div className="absolute inset-4 rounded-full bg-gradient-plum-rose opacity-25 blur-2xl" />
 
-            <div className="cube-scene" aria-hidden="true">
-              <div className="cube-3d">
-                <div className="cube-face cube-face--front">SM</div>
-                <div className="cube-face cube-face--back">AI</div>
-                <div className="cube-face cube-face--right">ML</div>
-                <div className="cube-face cube-face--left">FS</div>
-                <div className="cube-face cube-face--top" />
-                <div className="cube-face cube-face--bottom" />
-              </div>
-            </div>
+            {/* Main Portrait Container */}
+            <motion.div
+              whileHover={{ scale: 1.03 }}
+              transition={{ type: 'spring', stiffness: 260, damping: 20 }}
+              className="relative w-[calc(100%-22px)] h-[calc(100%-22px)] rounded-full overflow-hidden border-2 border-[#493451] bg-[#190D24] shadow-[0_24px_60px_rgba(10,6,18,0.85)]"
+            >
+              <SmartImage
+                src="/images/profile.jpeg"
+                alt="Sajitha M. — Software Engineer and Full Stack Developer"
+                loading="eager"
+                className="w-full h-full object-cover object-[50%_14%]"
+                fallbackTitle="Sajitha M."
+                fallbackSubtitle="Place your portrait at public/images/profile.jpeg"
+              />
+            </motion.div>
 
-            {FLOATING_TECH.map((item) => (
-              <div key={item.label} className={`float-chip ${item.className}`}>
-                <span className="float-chip-dot" aria-hidden="true" />
-                {item.label}
-              </div>
-            ))}
-          </motion.div>
-        </div>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

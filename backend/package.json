@@ -8,13 +8,19 @@
     "start": "node server.js",
     "dev": "node --watch server.js"
   },
-  "keywords": ["portfolio", "express", "nodejs", "mongoose"],
+  "keywords": [
+    "portfolio",
+    "express",
+    "nodejs",
+    "mongoose"
+  ],
   "author": "Sajitha M",
   "license": "MIT",
   "dependencies": {
     "cors": "^2.8.5",
     "dotenv": "^16.4.7",
     "express": "^4.21.2",
-    "mongoose": "^8.10.1"
+    "mongoose": "^8.10.1",
+    "nodemailer": "^10.6.4"
   }
 }
